@@ -1,0 +1,7 @@
+# GitHub Upload Ignore File
+backups/
+*.log
+.DS_Store
+Thumbs.db
+plan.txt
+yemek_listesi.txt

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culinara | Lezzetin Modern Adresi</title>
+    <meta name="description"
+        content="Culinara, modern ve şık tasarımıyla en lezzetli yemek tariflerini sunan bir okul projesidir.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Platinum Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <h1 class="splash-logo">Culinara</h1>
+            <div class="splash-loader"></div>
+            <p data-lang-key="splash_text">Lezzet yolculuğun hazırlanıyor...</p>
+        </div>
+    </div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Culinara</a>
+            <div class="nav-links">
+                <a href="#home" data-lang-key="nav_home">Ana Sayfa</a>
+                <a href="#recipes" data-lang-key="nav_recipes">Tarifler</a>
+                <a href="#categories" data-lang-key="nav_categories">Kategoriler</a>
+                <a href="#about" data-lang-key="nav_about">Hakkımızda</a>
+            </div>
+            <div class="nav-actions">
+                <button id="favorites-toggle" class="nav-btn" aria-label="Favorilerim">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.82-8.82 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span id="fav-count">0</span>
+                </button>
+                <button id="shop-toggle" class="nav-btn" aria-label="Alışveriş Listesi">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <path d="M3 6h18"></path>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </button>
+                <button id="create-recipe-btn" class="nav-btn" aria-label="Tarif Oluştur" title="Kendi Tarifini Ekle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                </button>
+                <button id="profile-toggle" class="nav-btn" aria-label="Profilim">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button id="theme-toggle" class="nav-btn" aria-label="Tema Değiştir">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button id="lang-tr" class="nav-btn" aria-label="Türkçe" title="Türkçe"
+                    style="width: auto; padding: 0 5px; font-size: 0.8rem; font-weight: bold;">
+                    TR
+                </button>
+                <button id="lang-en" class="nav-btn" aria-label="English" title="English"
+                    style="width: auto; padding: 0 5px; font-size: 0.8rem; font-weight: bold;">
+                    EN
+                </button>
+                <button id="ramadan-toggle" class="nav-btn" aria-label="Ramazan Özel" title="Ramazan Menüsü">
+                    <span class="ramadan-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="badge" data-lang-key="hero_badge">Günün İlhamı</span>
+                <h1 data-lang-key="hero_title">Mutfakta Sanatın <br> <span>Modern Dokunuşu</span></h1>
+                <p data-lang-key="hero_desc">En taze malzemelerle hazırlanan, özenle seçilmiş tariflerle sofranızı bir
+                    şölene dönüştürün.</p>
+                <div class="hero-search">
+                    <input type="text" placeholder="Ne pişirmek istersiniz?" data-lang-placeholder="search_placeholder">
+                    <button id="main-search-btn" data-lang-key="search_btn">Keşfet</button>
+                </div>
+                <button id="menu-generator-btn" class="menu-gen-btn" data-lang-key="menu_wizard">✨ Menü
+                    Sihirbazı</button>
+            </div>
+        </section>
+
+        <section id="categories" class="categories">
+            <div class="section-header">
+                <h2 data-lang-key="categories_title">Kategorilere Göz Atın</h2>
+                <p data-lang-key="categories_desc">Aradığınız lezzeti kolayca bulun</p>
+                <div class="filter-pills" id="category-filters">
+                    <button class="filter-pill active" data-category="all">Tüm Kategoriler</button>
+                    <!-- Kategoriler JS ile dinamik gelecek -->
+                </div>
+                <div class="filter-pills" id="cuisine-filters" style="margin-top: 15px;">
+                    <button class="filter-pill active" data-cuisine="all">Tüm Mutfaklar</button>
+                    <button class="filter-pill" data-cuisine="Türk">Türk Mutfağı</button>
+                    <button class="filter-pill" data-cuisine="Dünya">Dünya Mutfağı</button>
+                </div>
+                <div class="mood-filters" id="mood-filters">
+                    <button class="mood-btn" data-mood="Sağlıklı">🥗 Sağlıklı</button>
+                    <button class="mood-btn" data-mood="Hızlı">⏱️ Hızlı</button>
+                    <button class="mood-btn" data-mood="Doyurucu">🍖 Doyurucu</button>
+                    <button class="mood-btn" data-mood="Tatlı">🍰 Tatlı Krizi</button>
+                </div>
+            </div>
+            <div class="category-grid">
+                <!-- Kategoriler JS ile eklenecek -->
+            </div>
+        </section>
+
+        <section id="recipes" class="recipes">
+            <div class="section-header">
+                <h2 id="recipes-title">Öne Çıkan Tarifler</h2>
+                <p id="recipes-desc">Editörlerimizin sizin için seçtiği en özel lezzetler</p>
+            </div>
+            <div id="recipe-container" class="recipe-grid">
+                <!-- Tarif Kartları JS ile eklenecek -->
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <div class="newsletter-content">
+                <h2 data-lang-key="newsletter_title">Lezzeti Kaçırmayın</h2>
+                <p data-lang-key="newsletter_desc">Yeni tarifler ve mutfak sırları her hafta e-posta kutunuzda.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="E-posta adresiniz" required
+                        data-lang-placeholder="newsletter_placeholder">
+                    <button type="submit" data-lang-key="newsletter_btn">Abone Ol</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <section id="planner" class="meal-planner">
+        <div class="section-header">
+            <h2 data-lang-key="planner_title">Haftalık Lezzet Planım</h2>
+            <p data-lang-key="planner_desc">Favori tariflerinizi haftalık plana ekleyin, dengeli beslenin.</p>
+        </div>
+        <div class="planner-grid" id="planner-grid">
+            <!-- Günler JS ile gelecek -->
+        </div>
+    </section>
+
+    <section id="chef-ai" class="chef-ai-section">
+        <div class="ai-chat-bubble" id="ai-chat-toggle">
+            <span class="ai-sparkle">✨</span>
+            <span class="ai-text" data-lang-key="ai_toggle">Şef AI'ya Sor</span>
+        </div>
+        <div class="ai-chat-window" id="ai-chat-window">
+            <div class="ai-header">
+                <h4>🎓 Şef AI Asistanı</h4>
+                <span class="close-ai" id="close-ai">&times;</span>
+            </div>
+            <div class="ai-messages" id="ai-messages">
+                <div class="ai-message bot">Merhaba! Ben Şef AI. Evdeki malzemelerini söylersen sana uygun tarifler
+                    önerebilirim. 🍳</div>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" id="ai-input" placeholder="Örn: tavuk, mantar, krema..."
+                    data-lang-placeholder="ai_placeholder">
+                <button id="ai-send-btn" data-lang-key="ai_send">Sor</button>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Culinara</div>
+            <p>&copy; 2025 Culinara - Bir Okul Projesidir.</p>
+        </div>
+    </footer>
+
+    <!-- Alışveriş Listesi Yan Panel -->
+    <div id="shop-sidebar" class="shop-sidebar">
+        <div class="shop-header">
+            <h3 data-lang-key="shop_title">Alışveriş Listem</h3>
+            <span class="close-shop" id="close-shop">&times;</span>
+        </div>
+        <div id="shop-list-container">
+            <ul class="shop-list" id="shop-list">
+                <!-- Ürünler JS ile eklenecek -->
+            </ul>
+        </div>
+        <button id="clear-shop" class="timer-btn reset" style="width: 100%; margin-top: 20px;"
+            data-lang-key="shop_clear">Listeyi Temizle</button>
+    </div>
+
+    <!-- Tarif Detay Modalı -->
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- İçerik JS ile dinamik olarak doldurulacak -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Status Bubble -->
+    <div id="voice-status-bubble" class="voice-status-bubble">
+        <div class="voice-indicator"></div>
+        <span id="voice-status-text">Sizi dinliyorum...</span>
+    </div>
+
+    <!-- Yukarı Dön Butonu -->
+    <div id="back-to-top" class="back-to-top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </div>
+
+    <!-- Season 5: Focus Mode Overlay -->
+    <div id="focus-mode-overlay" class="focus-mode">
+        <div class="focus-progress-wrapper">
+            <div id="focus-progress-bar" class="focus-progress-bar"></div>
+        </div>
+        <div class="focus-header">
+            <button id="exit-focus-btn" data-lang-key="focus_exit">✕ Çıkış</button>
+            <h2 id="focus-recipe-title">Tarif Başlığı</h2>
+            <div class="focus-timer" id="focus-timer">00:00</div>
+        </div>
+        <div class="focus-content">
+            <div class="focus-step-display">
+                <span class="step-counter" id="focus-step-counter">Adım 1/5</span>
+                <p id="focus-step-text" class="focus-text">Tarif adımı buraya gelecek...</p>
+            </div>
+            <div class="focus-controls">
+                <button id="focus-prev-btn" disabled>← Önceki</button>
+                <button id="focus-next-btn">Sonraki →</button>
+            </div>
+            <div class="focus-ingredients-toggle">
+                <button onclick="document.getElementById('focus-ingredients-panel').classList.toggle('show')"
+                    data-lang-key="focus_show_ing">Malzemeleri
+                    Göster</button>
+            </div>
+        </div>
+        <div class="focus-ingredients-panel" id="focus-ingredients-panel">
+            <h3 data-lang-key="focus_ingredients">Malzemeler</h3>
+            <ul id="focus-ingredients-list"></ul>
+        </div>
+    </div>
+
+    <!-- Season 5: Profile & Badges Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content profile-content">
+            <span class="close-modal" id="close-profile">&times;</span>
+            <div class="profile-header">
+                <div class="profile-avatar">👨‍🍳</div>
+                <h2 id="user-rank-title">Çırak</h2>
+                <p data-lang-key="profile_level_text">Mutfak Seviyen</p>
+                <div class="xp-bar-container">
+                    <div class="xp-bar" id="user-xp-bar" style="width: 20%"></div>
+                </div>
+            </div>
+            <div class="badges-grid" id="badges-container">
+                <!-- Rozetler JS ile gelecek -->
+            </div>
+            <div class="user-stats">
+                <div class="stat-item">
+                    <span id="stat-recipes-viewed">0</span>
+                    <label data-lang-key="profile_stat_recipes">Tarif Görüldü</label>
+                </div>
+                <div class="stat-item">
+                    <span id="stat-favorites-count">0</span>
+                    <label data-lang-key="profile_stat_favorites">Favori</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Season 5: Menu Generator Modal -->
+    <div id="menu-generator-modal" class="modal">
+        <div class="modal-content menu-gen-content" style="text-align: center;">
+            <span class="close-modal" id="close-menu-gen">&times;</span>
+            <h2 data-lang-key="menu_gen_title">✨ Günün Menüsü</h2>
+            <p data-lang-key="menu_gen_desc">Sizin için özel olarak seçildi.</p>
+            <div class="generated-menu-grid" id="generated-menu-display">
+                <!-- Menü Buraya Gelecek -->
+            </div>
+            <button class="timer-btn start" onclick="generateRandomMenu()" style="margin-top: 20px;"
+                data-lang-key="menu_gen_btn">Yeni Menü Oluştur
+                🎲</button>
+        </div>
+    </div>
+
+    <!-- Ramazan Özel Modalı -->
+    <div id="ramadan-modal" class="modal">
+        <div class="modal-content ramadan-content"
+            style="text-align: center; background: linear-gradient(135deg, #1a1a1c 0%, #2a1a2c 100%); border: 1px solid #d4af37;">
+            <span class="close-modal" id="close-ramadan">&times;</span>
+            <div class="ramadan-header" style="margin-bottom: 30px;">
+                <h2 data-lang-key="ramadan_title"
+                    style="color: #d4af37; font-size: 2.5rem; font-family: 'Playfair Display', serif;">🌙 Ramazan Özel
+                    Menüsü</h2>
+                <p data-lang-key="ramadan_desc" style="color: #e0e0e0;">İftar ve Sahur için size özel lezzet önerileri.
+                </p>
+            </div>
+            <div id="ramadan-menu-display" class="generated-menu-grid">
+                <!-- Ramazan Menüsü Buraya Gelecek -->
+            </div>
+            <button class="timer-btn start" onclick="generateRamadanMenu()"
+                style="margin-top: 30px; background: #d4af37; color: #000;" data-lang-key="ramadan_btn">İftar Menüsü
+                Oluştur ✨</button>
+        </div>
+    </div>
+
+    <!-- Veri ve Mantık Dosyaları -->
+    <!-- Konfeti Kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="translate.js"></script>
+    <script src="recipes.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Ambience Sound Sources -->
+    <audio id="ambience-cafe" loop>
+        <source src="Soundtrack.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="ambience-rain" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2434/2434-preview.mp3" type="audio/mpeg">
+        <!-- Rain Loop -->
+    </audio>
+    <audio id="ambience-fire" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2591/2591-preview.mp3" type="audio/mpeg">
+        <!-- Fire Loop -->
+    </audio>
+
+    <!-- Ambience Control Panel -->
+    <div id="ambience-mixer-toggle" class="music-control" title="Ambiyans Mikseri">
+        <span id="mixer-icon">🎚️</span>
+    </div>
+
+    <div id="ambience-panel" class="ambience-panel">
+        <div class="panel-header">
+            <h3 data-lang-key="ambience_title">Mutfak Ambiyansı</h3>
+            <span id="close-ambience">&times;</span>
+        </div>
+        <div class="mixer-track">
+            <label data-lang-key="ambience_cafe">☕ Cafe Müziği</label>
+            <div class="track-controls">
+                <button onclick="toggleTrack('cafe')" id="btn-cafe" class="play-btn">▶</button>
+                <input type="range" min="0" max="100" value="40" oninput="setVolume('cafe', this.value)">
+            </div>
+        </div>
+        <div class="mixer-track">
+            <label data-lang-key="ambience_rain">🌧️ Yağmur Sesi</label>
+            <div class="track-controls">
+                <button onclick="toggleTrack('rain')" id="btn-rain" class="play-btn">▶</button>
+                <input type="range" min="0" max="100" value="0" oninput="setVolume('rain', this.value)">
+            </div>
+        </div>
+        <div class="mixer-track">
+            <label data-lang-key="ambience_fire">🔥 Şömine Sesi</label>
+            <div class="track-controls">
+                <button onclick="toggleTrack('fire')" id="btn-fire" class="play-btn">▶</button>
+                <input type="range" min="0" max="100" value="0" oninput="setVolume('fire', this.value)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Season 6: Culinara Studio (Recipe Creator) -->
+    <div id="recipe-studio-modal" class="modal">
+        <div class="modal-content studio-content">
+            <span class="close-modal" id="close-studio">&times;</span>
+            <div class="studio-header">
+                <h2 data-lang-key="studio_title">👩‍🍳 Culinara Studio</h2>
+                <p data-lang-key="studio_subtitle">Kendi tarifini oluştur ve koleksiyona ekle.</p>
+            </div>
+            <form id="recipe-form" onsubmit="saveUserRecipe(event)">
+                <div class="form-group">
+                    <label data-lang-key="studio_label_title">Tarif Başlığı</label>
+                    <input type="text" id="r-title" required placeholder="Örn: Anne Köftesi"
+                        data-lang-placeholder="studio_placeholder_title">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-lang-key="studio_label_cat">Kategori</label>
+                        <select id="r-category">
+                            <option data-lang-key="studio_cat_main">Ana Yemek</option>
+                            <option data-lang-key="studio_cat_soup">Çorba</option>
+                            <option data-lang-key="studio_cat_dessert">Tatlı</option>
+                            <option data-lang-key="studio_cat_salad">Salata</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-key="studio_label_cuisine">Mutfak</label>
+                        <input type="text" id="r-cuisine" placeholder="Örn: Türk"
+                            data-lang-placeholder="studio_placeholder_cuisine">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-lang-key="studio_label_desc">Açıklama</label>
+                    <textarea id="r-desc" rows="2" placeholder="Tarifini kısaca anlat..."
+                        data-lang-placeholder="studio_placeholder_desc"></textarea>
+                </div>
+                <div class="form-group">
+                    <label data-lang-key="studio_label_ing">Malzemeler (Virgülle ayırın)</label>
+                    <textarea id="r-ingredients" rows="3" placeholder="500g Kıyma, 1 Soğan..."
+                        data-lang-placeholder="studio_placeholder_ing"></textarea>
+                </div>
+                <div class="form-group">
+                    <label data-lang-key="studio_label_instr">Hazırlanışı (Adım adım, her satıra bir adım)</label>
+                    <textarea id="r-instructions" rows="4" placeholder="Malzemeleri karıştırın.&#10;Köfte şekli verin."
+                        data-lang-placeholder="studio_placeholder_instr"></textarea>
+                </div>
+                <button type="submit" class="studio-save-btn" data-lang-key="studio_btn_save">Tarifi Kaydet 💾</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
